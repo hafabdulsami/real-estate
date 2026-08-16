@@ -1,6 +1,6 @@
 # real-estate
 
-Fieldstone & Co. — a React real estate site with dummy Montréal listings, filters, saved homes, and a contact form.
+Abdul Sami — a React portfolio with dummy case studies, filters, saved work, and a contact form.
 
 ## Run locally
 

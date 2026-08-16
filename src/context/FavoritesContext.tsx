@@ -7,7 +7,7 @@ type FavoritesContextValue = {
 }
 
 const FavoritesContext = createContext<FavoritesContextValue | null>(null)
-const STORAGE_KEY = 'fieldstone-favorites'
+const STORAGE_KEY = 'sami-saved-work'
 
 export function FavoritesProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<string[]>(() => {

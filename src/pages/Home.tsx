@@ -1,29 +1,30 @@
 import { Link } from 'react-router-dom'
-import { agencyStats, featuredListing, listings } from '../data/listings'
+import { featuredProject, profileStats, projects } from '../data/projects'
 import { ContactForm } from '../components/ContactForm'
-import { ListingGrid } from '../components/ListingGrid'
+import { ProjectGrid } from '../components/ProjectGrid'
 import { HouseSketch } from '../components/HouseSketch'
+import { formatMeta } from '../lib/format'
 
 const steps = [
   {
     idx: '01',
-    title: 'Walk the lot',
-    body: 'Every property is measured and photographed in person before it\'s listed — no MLS scraping, no reused photos.',
+    title: 'Walk the brief',
+    body: 'Every project starts with a site visit — stakeholders, constraints, and the actual room the work will live in.',
   },
   {
     idx: '02',
-    title: 'Log the condition',
-    body: 'Roof age, panel amperage, foundation type — logged upfront so buyers aren\'t surprised at inspection.',
+    title: 'Log the system',
+    body: 'Type, colour, components, and content models get written down before pixels, so nothing is a surprise at handoff.',
   },
   {
     idx: '03',
-    title: 'Price against comps',
-    body: 'We pull closed comparables within 400m and 12 months, not neighbourhood averages.',
+    title: 'Build against the survey',
+    body: 'I design and ship in the same pass: React, accessibility, and a frontend that matches the drawings.',
   },
   {
     idx: '04',
-    title: 'Stay after closing',
-    body: 'Every client gets our contractor and inspector list, free, whether they bought through us or not.',
+    title: 'Stay after launch',
+    body: 'You get the file, the notes, and a contractor list — whether we keep working together or not.',
   },
 ]
 
@@ -34,58 +35,58 @@ export function Home() {
         <div className="hero-inner wrap">
           <div className="plot-coords">
             <span>45.5019° N, 73.5674° W</span>
-            <span>{agencyStats.active} ACTIVE LISTINGS</span>
-            <span>SURVEYED QUEBEC · MONTRÉAL</span>
+            <span>{profileStats.selected} SELECTED WORKS</span>
+            <span>DESIGN · ENGINEERING · MONTRÉAL</span>
           </div>
           <h1>
-            Every property,
+            Selected work,
             <br />
-            <em>surveyed</em> before it&apos;s sold.
+            <em>surveyed</em> before it ships.
           </h1>
           <p>
-            We walk every lot line, sketch every elevation, and log every fixture before a home ever
-            gets a listing number. Fieldstone represents {agencyStats.active} properties across greater
-            Montréal — each one documented like it matters.
+            I walk every brief, sketch every screen, and log every constraint before a project gets a case
+            number. Abdul Sami — designer and developer with {profileStats.selected} pieces on file, each
+            documented like it matters.
           </p>
           <div className="hero-actions">
-            <a href="#listings" className="btn-primary">
-              View listings →
+            <a href="#work" className="btn-primary">
+              View work →
             </a>
             <a href="#contact" className="btn-ghost">
-              Talk to an agent
+              Start a project
             </a>
           </div>
         </div>
         <div className="hero-stats">
           <div>
-            <div className="num">{agencyStats.active}</div>
-            <div className="label">Active listings</div>
+            <div className="num">{profileStats.selected}</div>
+            <div className="label">Selected works</div>
           </div>
           <div>
-            <div className="num">{agencyStats.closed}</div>
-            <div className="label">Properties closed</div>
+            <div className="num">{profileStats.clients}</div>
+            <div className="label">Clients on file</div>
           </div>
           <div>
-            <div className="num">{agencyStats.avgDaysToOffer}</div>
-            <div className="label">Avg. days to offer</div>
+            <div className="num">{profileStats.cities}</div>
+            <div className="label">Cities shipped</div>
           </div>
           <div>
-            <div className="num">{agencyStats.yearsInField}yr</div>
+            <div className="num">{profileStats.years}yr</div>
             <div className="label">In the field</div>
           </div>
         </div>
       </section>
 
-      <section className="section" id="listings">
+      <section className="section" id="work">
         <div className="wrap">
           <div className="section-head">
             <div>
-              <div className="eyebrow">Current inventory</div>
-              <h2>Listings on file</h2>
+              <div className="eyebrow">Case file</div>
+              <h2>Work on file</h2>
             </div>
-            <p>Filter, search, and save. Every card is drawn from our own site surveys, not stock photography.</p>
+            <p>Filter by discipline. Every card is drawn from a real brief — dummy names, real process.</p>
           </div>
-          <ListingGrid listings={listings} />
+          <ProjectGrid projects={projects} />
         </div>
       </section>
 
@@ -93,47 +94,45 @@ export function Home() {
         <div className="wrap">
           <div className="section-head" style={{ borderColor: 'rgba(245,241,230,0.18)' }}>
             <div>
-              <div className="eyebrow">Property of the month</div>
-              <h2>{featuredListing.title}</h2>
+              <div className="eyebrow">Featured case</div>
+              <h2>{featuredProject.title}</h2>
             </div>
             <p style={{ color: 'rgba(245,241,230,0.6)' }}>
-              Our most-viewed listing this quarter — full survey report available on request.
+              The most-read case this year — full survey notes available on request.
             </p>
           </div>
           <div className="featured-grid">
             <div className="featured-art">
-              <HouseSketch type={featuredListing.sketch} dark />
+              <HouseSketch type={featuredProject.sketch} dark />
             </div>
             <div className="featured-desc">
-              <div className="featured-coord mono">
-                LOT {featuredListing.lot} · {featuredListing.coords} · SURVEYED {featuredListing.surveyed.toUpperCase()}
-              </div>
-              <h3>{featuredListing.address.split(',')[0]}</h3>
-              <p>{featuredListing.longDescription}</p>
+              <div className="featured-coord mono">{formatMeta(featuredProject)}</div>
+              <h3>{featuredProject.client}</h3>
+              <p>{featuredProject.longDescription}</p>
               <div className="featured-specs">
                 <div>
-                  <div className="n">{featuredListing.beds}</div>
-                  <div className="l">Bedrooms</div>
+                  <div className="n">{featuredProject.year}</div>
+                  <div className="l">Year</div>
                 </div>
                 <div>
-                  <div className="n">{featuredListing.baths}</div>
-                  <div className="l">Bathrooms</div>
+                  <div className="n">{featuredProject.duration}</div>
+                  <div className="l">Duration</div>
                 </div>
                 <div>
-                  <div className="n">{featuredListing.sqft.toLocaleString('en-CA')}</div>
-                  <div className="l">Sqft</div>
+                  <div className="n">{featuredProject.role.split(' ')[0]}</div>
+                  <div className="l">Role</div>
                 </div>
               </div>
               <div className="featured-actions">
-                <Link to={`/listings/${featuredListing.id}`} className="btn-primary">
-                  Open full survey →
+                <Link to={`/work/${featuredProject.id}`} className="btn-primary">
+                  Open case study →
                 </Link>
                 <Link
                   to="/#contact"
-                  state={{ listingId: featuredListing.id, interest: 'Buying' }}
+                  state={{ projectId: featuredProject.id, interest: 'Freelance' }}
                   className="btn-ghost"
                 >
-                  Request viewing
+                  Discuss this work
                 </Link>
               </div>
             </div>
@@ -144,8 +143,8 @@ export function Home() {
       <section className="section" id="approach">
         <div className="wrap approach-grid">
           <div>
-            <div className="eyebrow">How we work</div>
-            <h2>We treat every listing like a site survey, not a sales sheet.</h2>
+            <div className="eyebrow">How I work</div>
+            <h2>I treat every brief like a site survey, not a mood board.</h2>
           </div>
           <div className="approach-list">
             {steps.map((step) => (
@@ -165,19 +164,14 @@ export function Home() {
         <div className="wrap contact-grid">
           <div className="contact-info">
             <div className="eyebrow">Get in touch</div>
-            <h2>Book a viewing</h2>
+            <h2>Start a project</h2>
             <p>
-              Tell us what you&apos;re looking for and we&apos;ll match it against what&apos;s on file —
-              including listings not yet public.
+              Tell me what you&apos;re building and I&apos;ll match it against how I work — including
+              collaborations that aren&apos;t on the public file.
             </p>
             <div className="agent">
-              <div className="agent-name">Claire Boudreau</div>
-              <div className="agent-role mono">PRINCIPAL AGENT</div>
-              <div className="agent-detail">
-                claire@fieldstoneco.example
-                <br />
-                +1 (514) 555-0139
-              </div>
+              <div className="agent-role mono">DESIGNER &amp; DEVELOPER</div>
+              <div className="agent-detail">github.com/hafabdulsami</div>
             </div>
           </div>
           <ContactForm />

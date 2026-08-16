@@ -1,4 +1,4 @@
-export type ListingStatus = 'sale' | 'rent'
+export type ProjectCategory = 'web' | 'product' | 'brand'
 
 export type SketchType =
   | 'gable'
@@ -14,23 +14,20 @@ export type SketchType =
   | 'condo'
   | 'cottage'
 
-export interface Listing {
+export interface Project {
   id: string
-  lot: string
-  coords: string
+  code: string
+  location: string
   title: string
-  address: string
-  neighborhood: string
-  status: ListingStatus
-  price: number
-  beds: number
-  baths: number
-  sqft: number
-  yearBuilt: number
-  surveyed: string
+  client: string
+  role: string
+  category: ProjectCategory
+  year: number
+  duration: string
+  stack: string[]
   description: string
   longDescription: string
-  features: string[]
+  highlights: string[]
   sketch: SketchType
   featured?: boolean
 }

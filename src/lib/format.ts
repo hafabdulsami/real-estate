@@ -1,10 +1,10 @@
-import type { Listing } from '../types'
+import type { Project } from '../types'
+import { categoryLabel } from '../data/projects'
 
-export function formatPrice(listing: Listing) {
-  const formatted = listing.price.toLocaleString('en-CA')
-  return listing.status === 'rent' ? `$${formatted}/mo` : `$${formatted}`
+export function formatCategory(project: Project) {
+  return categoryLabel[project.category]
 }
 
-export function formatBeds(beds: number) {
-  return beds === 0 ? 'Studio' : `BD ${beds}`
+export function formatMeta(project: Project) {
+  return `CASE ${project.code} · ${project.location.toUpperCase()} · ${project.year}`
 }

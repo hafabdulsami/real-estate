@@ -4,9 +4,9 @@ export function Footer() {
   return (
     <footer>
       <div className="wrap footer-inner">
-        <span className="mono">© 2026 FIELDSTONE &amp; CO. · MONTRÉAL, QC</span>
+        <span className="mono">© 2026 ABDUL SAMI · PORTFOLIO</span>
         <div className="footer-links">
-          <Link to="/#listings">Listings</Link>
+          <Link to="/#work">Work</Link>
           <Link to="/#approach">Approach</Link>
           <Link to="/saved">Saved</Link>
           <Link to="/#contact">Contact</Link>

@@ -3,14 +3,14 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { Home } from './pages/Home'
-import { ListingDetail } from './pages/ListingDetail'
+import { ProjectDetail } from './pages/ProjectDetail'
 import { Saved } from './pages/Saved'
 
 function HashScroller() {
   const location = useLocation()
 
   useEffect(() => {
-    if (location.pathname === '/' && location.state && typeof location.state === 'object' && 'listingId' in location.state) {
+    if (location.pathname === '/' && location.state && typeof location.state === 'object' && 'projectId' in location.state) {
       const contact = document.getElementById('contact')
       contact?.scrollIntoView({ behavior: 'smooth' })
       return
@@ -38,7 +38,7 @@ export default function App() {
       <HashScroller />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/listings/:id" element={<ListingDetail />} />
+        <Route path="/work/:id" element={<ProjectDetail />} />
         <Route path="/saved" element={<Saved />} />
       </Routes>
       <Footer />
